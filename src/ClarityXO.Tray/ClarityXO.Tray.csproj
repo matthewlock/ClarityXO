@@ -22,6 +22,13 @@
     <PublishSingleFile>true</PublishSingleFile>
     <SelfContained>true</SelfContained>
     <PublishTrimmed>false</PublishTrimmed> <!-- WPF does not support trimming well -->
+    <!-- WPF needs native DLLs (wpfgfx_cor3.dll, PresentationNative_cor3.dll, ...).
+         Without this they're written next to the exe instead of inside it, and the
+         exe alone crashes on startup. Bundled natives are extracted to
+         %TEMP%\.net\clarityxo on first run. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Compress the bundle: roughly halves the exe at a small startup cost. -->
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
   </PropertyGroup>
 
   <ItemGroup>

@@ -69,6 +69,11 @@ jobs:
           $pkg  = "dist/$name"
           New-Item -ItemType Directory -Force "$pkg/scripts" | Out-Null
 
+          # The zip ships only clarityxo.exe. Anything else the publish step writes
+          # (v0.1.0 left WPF's native DLLs outside the exe) would be missing.
+          $extra = Get-ChildItem out/tray -File | Where-Object { $_.Name -notin 'clarityxo.exe', 'clarityxo.pdb' }
+          if ($extra) { throw "Publish produced files the zip would leave out: $($extra.Name -join ', ')" }
+
           Copy-Item build/Release/clarityxo-apo.dll $pkg
           Copy-Item out/tray/clarityxo.exe $pkg
           Copy-Item scripts/register_apo.ps1, scripts/unregister_apo.ps1 "$pkg/scripts"
