@@ -44,6 +44,7 @@ corrected independently, so it suits single-sided or asymmetric hearing loss.
 | Repair helper | [`src/ClarityXO.Repair/`](src/ClarityXO.Repair) | Stub for a future elevated repair tool. |
 | Scripts | [`scripts/`](scripts) | Register and unregister the APO, redeploy after a rebuild, plus diagnostics. |
 | Tests | [`tests/ClarityXO.Tray.Tests/`](tests/ClarityXO.Tray.Tests) | xUnit tests for the tray app and the shared-memory interop layout. |
+| Website | [`site/`](site) | One-page static project site. GitHub Pages deploys it from `main` through [`.github/workflows/pages.yml`](.github/workflows/pages.yml). |
 
 **Gain model:** each band gets `loss_dB_HL × 1/10 × strength`, capped at
 +15 dB. Input is attenuated by the largest band gain first, so boosted bands

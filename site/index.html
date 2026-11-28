@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClarityXO: computer audio tuned to your hearing</title>
+  <meta name="description" content="ClarityXO is a free, open-source Windows app that adjusts everything your PC plays to match your audiogram, with a separate correction for each ear.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAFAFA">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ClarityXO: computer audio tuned to your hearing">
+  <meta property="og:description" content="Free, open-source Windows app that adjusts system audio to your audiogram, one ear at a time.">
+  <meta property="og:image" content="https://raw.githubusercontent.com/matthewlock/ClarityXO/main/docs/images/clarityxo-window.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#" aria-label="ClarityXO home">
+        <span class="logo-clarity">Clarity</span><span class="logo-x">X</span><span class="logo-o">O</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a class="btn btn-small btn-dark" href="https://github.com/matthewlock/ClarityXO">
+            <svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="badge">Early preview</span> Free and open source</p>
+          <h1>Computer audio, tuned to your&nbsp;ears.</h1>
+          <p class="lede">
+            ClarityXO adjusts everything your Windows PC plays to match your
+            audiogram, with a separate correction for your
+            <span class="ear-left">left</span> and <span class="ear-right">right</span> ear.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/matthewlock/ClarityXO">View on GitHub</a>
+            <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+          </div>
+          <ul class="hero-facts" aria-label="Key facts">
+            <li>Windows 11</li>
+            <li>MIT license</li>
+            <li>No account, no tracking</li>
+          </ul>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/clarityxo-window.png" width="726" height="713"
+               alt="The ClarityXO window: a correction on/off switch, ten audiogram sliders for the left ear marked with blue X symbols, ten for the right ear marked with red O symbols, and Strength and Balance controls.">
+          <figcaption>Shown with an example audiogram.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num" aria-hidden="true">1</span>
+            <h3>Enter your audiogram</h3>
+            <p>Copy the results of your hearing test into ten sliders per ear, from 250&nbsp;Hz to 8&nbsp;kHz.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">2</span>
+            <h3>Get a correction for each ear</h3>
+            <p>A 10-band equalizer per ear lifts the frequencies you hear less, scaled to your loss and capped at +15&nbsp;dB.</p>
+          </li>
+          <li class="step">
+            <span class="step-num" aria-hidden="true">3</span>
+            <h3>Everything you play is adjusted</h3>
+            <p>Music, videos, calls and games run through ClarityXO inside the Windows audio engine. There's nothing to set up per app.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Why XO -->
+    <section class="section section-tint" aria-labelledby="why-xo-title">
+      <div class="container why-xo">
+        <div class="why-xo-copy">
+          <h2 id="why-xo-title" class="section-title">Why “XO”?</h2>
+          <p>
+            On an audiogram, <strong class="ear-left">X</strong> marks your left ear and
+            <strong class="ear-right">O</strong> marks your right. Many people hear
+            differently in each ear, and a single volume or EQ setting can't fix that.
+          </p>
+          <p>
+            ClarityXO keeps the two apart, so it suits single-sided and
+            asymmetric hearing loss as well as loss that's the same in both ears.
+          </p>
+        </div>
+        <figure class="audiogram-card">
+          <svg class="audiogram" viewBox="0 0 430 270" role="img" aria-labelledby="ag-title ag-desc">
+            <title id="ag-title">Example audiogram</title>
+            <desc id="ag-desc">Hearing thresholds from 250 hertz to 8 kilohertz. The left ear, marked with X, slopes from 10 to 55 decibels. The right ear, marked with O, slopes from 5 to 30 decibels.</desc>
+            <g class="ag-grid">
+              <line x1="50" y1="30" x2="400" y2="30"/>
+              <line x1="50" y1="58.75" x2="400" y2="58.75"/>
+              <line x1="50" y1="87.5" x2="400" y2="87.5"/>
+              <line x1="50" y1="116.25" x2="400" y2="116.25"/>
+              <line x1="50" y1="145" x2="400" y2="145"/>
+              <line x1="50" y1="173.75" x2="400" y2="173.75"/>
+              <line x1="50" y1="202.5" x2="400" y2="202.5"/>
+              <line x1="50" y1="231.25" x2="400" y2="231.25"/>
+              <line x1="50" y1="260" x2="400" y2="260"/>
+              <line x1="50" y1="30" x2="50" y2="260"/>
+              <line x1="120" y1="30" x2="120" y2="260"/>
+              <line x1="190" y1="30" x2="190" y2="260"/>
+              <line x1="260" y1="30" x2="260" y2="260"/>
+              <line x1="330" y1="30" x2="330" y2="260"/>
+              <line x1="400" y1="30" x2="400" y2="260"/>
+            </g>
+            <g class="ag-label" text-anchor="middle">
+              <text x="50" y="15">250</text>
+              <text x="120" y="15">500</text>
+              <text x="190" y="15">1k</text>
+              <text x="260" y="15">2k</text>
+              <text x="330" y="15">4k</text>
+              <text x="400" y="15">8k</text>
+            </g>
+            <g class="ag-label" text-anchor="end">
+              <text x="42" y="34">0</text>
+              <text x="42" y="91.5">20</text>
+              <text x="42" y="149">40</text>
+              <text x="42" y="206.5">60</text>
+              <text x="42" y="264">80</text>
+            </g>
+
+            <polyline class="ag-line ag-right" points="50,44.4 120,44.4 160.9,44.4 190,58.75 230.9,58.75 260,73.1 300.9,87.5 330,101.9 370.9,101.9 400,116.25"/>
+            <polyline class="ag-line ag-left" points="50,58.75 120,58.75 160.9,73.1 190,87.5 230.9,101.9 260,116.25 300.9,145 330,159.4 370.9,173.75 400,188.1"/>
+
+            <g class="ag-o">
+              <circle cx="50" cy="44.4" r="6"/>
+              <circle cx="120" cy="44.4" r="6"/>
+              <circle cx="160.9" cy="44.4" r="6"/>
+              <circle cx="190" cy="58.75" r="6"/>
+              <circle cx="230.9" cy="58.75" r="6"/>
+              <circle cx="260" cy="73.1" r="6"/>
+              <circle cx="300.9" cy="87.5" r="6"/>
+              <circle cx="330" cy="101.9" r="6"/>
+              <circle cx="370.9" cy="101.9" r="6"/>
+              <circle cx="400" cy="116.25" r="6"/>
+            </g>
+            <g class="ag-x">
+              <path d="M44,52.75 l12,12 m0,-12 l-12,12"/>
+              <path d="M114,52.75 l12,12 m0,-12 l-12,12"/>
+              <path d="M154.9,67.1 l12,12 m0,-12 l-12,12"/>
+              <path d="M184,81.5 l12,12 m0,-12 l-12,12"/>
+              <path d="M224.9,95.9 l12,12 m0,-12 l-12,12"/>
+              <path d="M254,110.25 l12,12 m0,-12 l-12,12"/>
+              <path d="M294.9,139 l12,12 m0,-12 l-12,12"/>
+              <path d="M324,153.4 l12,12 m0,-12 l-12,12"/>
+              <path d="M364.9,167.75 l12,12 m0,-12 l-12,12"/>
+              <path d="M394,182.1 l12,12 m0,-12 l-12,12"/>
+            </g>
+          </svg>
+          <figcaption>
+            <span class="ag-legend">
+              <span><span class="ear-left legend-mark">X</span> Left ear</span>
+              <span><span class="ear-right legend-mark">O</span> Right ear</span>
+            </span>
+            <span class="ag-note">Frequency (Hz) runs along the top and hearing level (dB HL) down the side. Lower on the chart means more hearing loss.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <h2 class="section-title">Built for everyday listening</h2>
+        <ul class="features">
+          <li class="feature">
+            <h3>Left and right, separately</h3>
+            <p>Each ear gets its own ten-band correction, plus a balance control to shift sound toward the side that needs it.</p>
+          </li>
+          <li class="feature">
+            <h3>Works across your apps</h3>
+            <p>It runs inside the Windows audio engine, so your browser, Spotify, video players and calls are all covered.</p>
+          </li>
+          <li class="feature">
+            <h3>Gentle by design</h3>
+            <p>Gain is a fraction of your measured loss and never more than +15&nbsp;dB. Built-in headroom and a soft limiter keep peaks from distorting.</p>
+          </li>
+          <li class="feature">
+            <h3>Fails safe</h3>
+            <p>If the ClarityXO app closes or stops responding, your audio passes through unchanged within half a second.</p>
+          </li>
+          <li class="feature">
+            <h3>See what you're missing</h3>
+            <p>A live spectrum display shows which parts of the sound fall below your hearing threshold and which you can hear.</p>
+          </li>
+          <li class="feature">
+            <h3>Private by default</h3>
+            <p>Your hearing profile stays on your PC. ClarityXO needs no account and makes no network connections.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Status -->
+    <section class="section section-tight" aria-labelledby="status-title">
+      <div class="container">
+        <div class="callout">
+          <h2 id="status-title">ClarityXO is an early preview</h2>
+          <p>
+            There's no installer yet. You build ClarityXO from source and register it with an
+            administrator script. It has been tested on Windows&nbsp;11 24H2. Windows&nbsp;10 and other
+            builds are untested, and a problem in the audio engine can silence your PC's sound
+            until ClarityXO is removed.
+          </p>
+          <p class="callout-links">
+            <a href="https://github.com/matthewlock/ClarityXO#building">Build instructions</a>
+            <a href="https://github.com/matthewlock/ClarityXO/blob/main/RECOVERY.md">Recovery guide</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container container-narrow">
+        <h2 class="section-title">Questions</h2>
+        <div class="faq">
+          <details>
+            <summary>Is ClarityXO free?</summary>
+            <p>Yes. It's open source under the MIT license, so you can use it, change it and share it at no cost.</p>
+          </details>
+          <details>
+            <summary>Is it a hearing aid?</summary>
+            <p>No. ClarityXO is not a medical device. It doesn't test, diagnose or treat hearing loss. It only adjusts your computer's audio using the values you enter. If you have concerns about your hearing, talk to an audiologist.</p>
+          </details>
+          <details>
+            <summary>Where do I get my audiogram?</summary>
+            <p>From a hearing test with an audiologist or hearing care provider. Ask for a copy of the results. You'll need the hearing level in dB HL for each ear at each frequency.</p>
+          </details>
+          <details>
+            <summary>Which versions of Windows does it support?</summary>
+            <p>It has been tested on Windows&nbsp;11 24H2 (build 26100). Other Windows&nbsp;11 builds and Windows&nbsp;10 are untested. Reports from testers are very welcome.</p>
+          </details>
+          <details>
+            <summary>Does it collect any data?</summary>
+            <p>No. ClarityXO makes no network connections. Your settings and logs are stored only on your PC.</p>
+          </details>
+          <details>
+            <summary>How do I remove it?</summary>
+            <p>Run <code>scripts\unregister_apo.ps1</code> in an administrator PowerShell. If your audio is broken and that doesn't help, follow the <a href="https://github.com/matthewlock/ClarityXO/blob/main/RECOVERY.md">recovery guide</a>.</p>
+          </details>
+          <details>
+            <summary>How can I help?</summary>
+            <p>Try it on your hardware and <a href="https://github.com/matthewlock/ClarityXO/issues">open an issue</a> with what you find. Pull requests are welcome too.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open source -->
+    <section class="section section-tint" aria-labelledby="oss-title">
+      <div class="container oss">
+        <h2 id="oss-title" class="section-title">Built in the open</h2>
+        <p>The audio engine plugin, the app and the install scripts are all on GitHub under the MIT license.</p>
+        <div class="cta-row cta-center">
+          <a class="btn btn-primary" href="https://github.com/matthewlock/ClarityXO">View on GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/matthewlock/ClarityXO/issues">Report a bug</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="logo logo-small" aria-hidden="true"><span class="logo-clarity">Clarity</span><span class="logo-x">X</span><span class="logo-o">O</span></span>
+        <p class="disclaimer">ClarityXO is not a medical device and does not diagnose or treat hearing loss. Keep your volume at a safe level.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/matthewlock/ClarityXO">GitHub</a></li>
+        <li><a href="https://github.com/matthewlock/ClarityXO/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/matthewlock/ClarityXO/blob/main/RECOVERY.md">Recovery guide</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
