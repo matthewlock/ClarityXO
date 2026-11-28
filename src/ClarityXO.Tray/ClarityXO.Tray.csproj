@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms> <!-- Required for System.Drawing (tray icon) -->
+    <RootNamespace>ClarityXO.Tray</RootNamespace>
+    <AssemblyName>clarityxo</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>0.1.0</Version>
+    <Product>ClarityXO</Product>
+    <Company>ClarityXO</Company>
+    <Description>Audiogram-based hearing compensation for Windows system audio</Description>
+
+    <!-- Publish settings — applied only via `dotnet publish -r win-x64`.
+         Do NOT put RuntimeIdentifier here; it breaks `dotnet test`
+         because the test project doesn't specify an RID and the
+         project reference becomes incompatible. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>false</PublishTrimmed> <!-- WPF does not support trimming well -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Allow test project to access internal members -->
+    <InternalsVisibleTo Include="ClarityXO.Tray.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- System tray icon for WPF -->
+    <PackageReference Include="Hardcodet.NotifyIcon.Wpf" Version="1.1.0" />
+
+    <!-- Audio capture and DSP for spectrum analyzer -->
+    <PackageReference Include="NAudio" Version="2.2.1" />
+
+    <!-- Structured logging with file rotation -->
+    <PackageReference Include="Serilog" Version="4.2.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+
+</Project>

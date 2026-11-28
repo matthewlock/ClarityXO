@@ -1,0 +1,10 @@
+; ClarityXO APO DLL exports
+; These four exports are required for COM DLL registration.
+
+LIBRARY "clarityxo-apo"
+
+EXPORTS
+    DllGetClassObject   PRIVATE
+    DllCanUnloadNow     PRIVATE
+    DllRegisterServer   PRIVATE
+    DllUnregisterServer PRIVATE

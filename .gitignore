@@ -1,0 +1,56 @@
+# Build outputs
+bin/
+obj/
+out/
+build/
+publish/
+*.dll
+*.exe
+*.pdb
+
+# .NET
+*.user
+*.suo
+*.cache
+*.vs/
+.vs/
+project.lock.json
+
+# C++ build
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.lib
+*.obj
+*.exp
+*.ilk
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Credentials and secrets — NEVER commit
+*.pfx
+*.snk
+*.env
+credentials.json
+
+# NuGet
+packages/
+*.nupkg
+
+# Test results
+TestResults/
+
+# Logs
+*.log
+
+# Local tool settings
+.claude/
