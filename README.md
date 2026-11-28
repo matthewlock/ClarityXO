@@ -6,6 +6,13 @@ ClarityXO applies a 10-band equalizer derived from your audiogram to everything
 your PC plays: browsers, Spotify, video players, calls. Left and right ears are
 corrected independently, so it suits single-sided or asymmetric hearing loss.
 
+<p align="center">
+  <img src="docs/images/clarityxo-window.png" width="560"
+       alt="ClarityXO window: correction toggle, left-ear (blue X) and right-ear (red O) audiogram sliders for 250 Hz–8 kHz, plus Strength and Balance controls">
+  <br>
+  <sub>The tray app with an example audiogram: a sloping high-frequency loss in the left ear and near-normal hearing in the right.</sub>
+</p>
+
 > [!WARNING]
 > **Experimental.** ClarityXO loads a DLL into the Windows audio engine
 > (`audiodg.exe`). A bug there can silence or crash system audio. Read
