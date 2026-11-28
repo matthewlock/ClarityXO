@@ -65,7 +65,7 @@ public sealed class AppSettings
     public string? DeviceId { get; set; }
 
     /// <summary>
-    /// Create default settings (flat audiogram, correction off, 50% strength).
+    /// Create default settings (flat audiogram, correction off, standard 1.0 strength).
     /// </summary>
     public static AppSettings CreateDefault()
     {

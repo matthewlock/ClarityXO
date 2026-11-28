@@ -5,9 +5,7 @@
 # - Run manually (Actions > Build release > Run workflow): builds the zip as a
 #   workflow artifact only. Nothing is published.
 #
-# Not yet gated on tests: tests/ClarityXO.Tray.Tests doesn't compile against
-# the current EarAudiogram model. Add `dotnet test ClarityXO.sln -c Release`
-# before "Build APO DLL" once it does.
+# The tray app's tests must pass before anything is packaged.
 name: Build release
 
 on:
@@ -45,6 +43,9 @@ jobs:
         run: |
           dotnet --version
           cmake --version | Select-Object -First 1
+
+      - name: Run tests
+        run: dotnet test ClarityXO.sln -c Release
 
       - name: Build APO DLL
         shell: pwsh

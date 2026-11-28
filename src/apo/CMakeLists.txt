@@ -77,4 +77,8 @@ target_link_libraries(clarityxo-apo PRIVATE
 set_target_properties(clarityxo-apo PROPERTIES
     OUTPUT_NAME "clarityxo-apo"
     PREFIX      ""
+    # Always build\<Config>\clarityxo-apo.dll, whether CMake is configured from
+    # the repo root or from src/apo. register_apo.ps1, redeploy.ps1 and the
+    # release workflow all expect build\Release.
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
 )

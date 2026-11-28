@@ -29,7 +29,7 @@ public class SettingsManagerTests : IDisposable
         var settings = AppSettings.CreateDefault();
         Assert.Equal(AppSettings.CurrentSchemaVersion, settings.SchemaVersion);
         Assert.False(settings.CorrectionEnabled);
-        Assert.Equal(0.5f, settings.Strength);
+        Assert.Equal(1.0f, settings.Strength); // "Standard" in the UI
         Assert.Equal(0f, settings.BalanceDb);
         Assert.False(settings.StartWithWindows);
         Assert.Null(settings.AnalyticsConsent);
@@ -71,7 +71,7 @@ public class SettingsManagerTests : IDisposable
     public void Load_ReturnsDefaults_WhenFileDoesNotExist()
     {
         using var mgr = CreateManager();
-        Assert.Equal(0.5f, mgr.Current.Strength);
+        Assert.Equal(1.0f, mgr.Current.Strength);
         Assert.False(mgr.Current.CorrectionEnabled);
     }
 
@@ -80,18 +80,19 @@ public class SettingsManagerTests : IDisposable
     {
         using var mgr = CreateManager();
 
-        // Simulate slider drag — 20 rapid updates
+        // Simulate slider drag — 21 rapid updates ending at 0.5
+        // (not the 1.0 default, so the assertions prove the last write won)
         for (int i = 0; i <= 20; i++)
-            mgr.Update(s => s.Strength = i / 20f);
+            mgr.Update(s => s.Strength = i / 40f);
 
         // In-memory state is always current
-        Assert.Equal(1.0f, mgr.Current.Strength);
+        Assert.Equal(0.5f, mgr.Current.Strength);
 
         // Force flush and verify final value persisted
         mgr.FlushToDisk();
         var path = Path.Combine(_tempDir, "settings.json");
         var json = File.ReadAllText(path);
-        Assert.Contains("\"strength\": 1", json);
+        Assert.Contains("\"strength\": 0.5", json);
     }
 
     [Fact]
@@ -105,9 +106,8 @@ public class SettingsManagerTests : IDisposable
                 s.CorrectionEnabled = true;
                 s.Strength = 0.75f;
                 s.BalanceDb = -3.5f;
-                s.Profile.Left.Enabled = true;
-                s.Profile.Left.Bands = [10, 20, 30, 40, 50, 60];
-                s.Profile.Right.Bands = [5, 15, 25, 35, 45, 55];
+                s.Profile.Left.Bands = [10, 10, 15, 20, 25, 30, 40, 45, 50, 55];
+                s.Profile.Right.Bands = [5, 5, 5, 10, 10, 15, 20, 25, 25, 30];
             });
             mgr.FlushToDisk();
         }
@@ -118,9 +118,8 @@ public class SettingsManagerTests : IDisposable
             Assert.True(mgr.Current.CorrectionEnabled);
             Assert.Equal(0.75f, mgr.Current.Strength);
             Assert.Equal(-3.5f, mgr.Current.BalanceDb);
-            Assert.True(mgr.Current.Profile.Left.Enabled);
-            Assert.Equal(40f, mgr.Current.Profile.Left.Bands[3]);
-            Assert.Equal(35f, mgr.Current.Profile.Right.Bands[3]);
+            Assert.Equal(new float[] { 10, 10, 15, 20, 25, 30, 40, 45, 50, 55 }, mgr.Current.Profile.Left.Bands);
+            Assert.Equal(new float[] { 5, 5, 5, 10, 10, 15, 20, 25, 25, 30 }, mgr.Current.Profile.Right.Bands);
         }
     }
 
@@ -132,7 +131,7 @@ public class SettingsManagerTests : IDisposable
 
         using var mgr = CreateManager();
         // Should load defaults without throwing
-        Assert.Equal(0.5f, mgr.Current.Strength);
+        Assert.Equal(1.0f, mgr.Current.Strength);
         Assert.False(mgr.Current.CorrectionEnabled);
     }
 

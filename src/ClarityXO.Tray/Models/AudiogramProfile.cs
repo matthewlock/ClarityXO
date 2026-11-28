@@ -1,7 +1,8 @@
 // ClarityXO -- Audiogram profile model
 //
 // Represents one user's hearing profile: left and right ear audiogram
-// values at 10 standard frequencies, plus per-ear correction toggles.
+// values at 10 standard frequencies. There are no per-ear toggles: an ear
+// whose bands are all zero simply gets no correction.
 //
 // This is the domain model. It maps to/from the shared memory struct
 // (ClarityXOParams) and to/from the settings JSON file.
@@ -19,7 +20,7 @@ public sealed class EarAudiogram
 {
     /// <summary>
     /// dB HL values at [250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000] Hz.
-    /// Each value is clamped to [0, 110] and snapped to 10 dB increments by the UI.
+    /// Each value is clamped to [0, 110] and snapped to 5 dB increments by the UI.
     /// </summary>
     public float[] Bands { get; set; } = new float[SharedConstants.NumBands];
 

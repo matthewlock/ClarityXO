@@ -37,7 +37,7 @@ public static class SharedConstants
     /// APO CLSID — must match CLARITYXO_APO_CLSID_STRING in shared_structs.h.
     /// Generate a permanent GUID before MVP.
     /// </summary>
-    public const string ApoClsid = "{7B3E8F1A-4C2D-4E9F-B5A6-8D7C1E2F3A4B}";
+    public const string ApoClsid = "{20C37218-53A3-4001-A7B4-2D6CDBCAAA5A}";
 
     /// <summary>
     /// PKEY_FX property GUID used in registry paths.

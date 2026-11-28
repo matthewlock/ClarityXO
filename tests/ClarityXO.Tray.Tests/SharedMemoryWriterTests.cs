@@ -28,7 +28,7 @@ public class SharedMemoryWriterTests
         var expected = Marshal.OffsetOf<ClarityXOSharedMemory>(
             nameof(ClarityXOSharedMemory.Buffer1)).ToInt32();
         Assert.Equal(expected, SharedMemoryWriter.Buffer1Offset);
-        Assert.Equal(72, expected); // sanity: 12 + sizeof(ClarityXOParams)=60
+        Assert.Equal(104, expected); // sanity: 12 + sizeof(ClarityXOParams)=92
     }
 
     [Fact]
