@@ -1,0 +1,122 @@
+# Builds a downloadable ClarityXO test build (zip).
+#
+# - Push a tag like v0.1.0: builds the zip, then publishes it as a GitHub
+#   prerelease.
+# - Run manually (Actions > Build release > Run workflow): builds the zip as a
+#   workflow artifact only. Nothing is published.
+#
+# Not yet gated on tests: tests/ClarityXO.Tray.Tests doesn't compile against
+# the current EarAudiogram model. Add `dotnet test ClarityXO.sln -c Release`
+# before "Build APO DLL" once it does.
+name: Build release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    # Pinned to the VS 2022 image to match the local toolchain
+    # (MSVC 14.4x, Windows SDK 10.0.26100). global.json pins the .NET SDK.
+    runs-on: windows-2022
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Work out version
+        id: version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $v = $env:GITHUB_REF_NAME.TrimStart('v')
+          } else {
+            $v = "0.0.0-dev.$($env:GITHUB_SHA.Substring(0, 7))"
+          }
+          "version=$v" >> $env:GITHUB_OUTPUT
+          Write-Host "Version: $v"
+
+      - name: Show toolchain
+        shell: pwsh
+        run: |
+          dotnet --version
+          cmake --version | Select-Object -First 1
+
+      - name: Build APO DLL
+        shell: pwsh
+        run: |
+          cmake -B build -G "Visual Studio 17 2022" -A x64
+          cmake --build build --config Release
+
+      - name: Publish tray app
+        shell: pwsh
+        run: >
+          dotnet publish src/ClarityXO.Tray/ClarityXO.Tray.csproj
+          -c Release -r win-x64
+          -p:Version=${{ steps.version.outputs.version }}
+          -o out/tray
+
+      - name: Assemble zip
+        shell: pwsh
+        run: |
+          $v    = '${{ steps.version.outputs.version }}'
+          $name = "ClarityXO-$v-win-x64"
+          $pkg  = "dist/$name"
+          New-Item -ItemType Directory -Force "$pkg/scripts" | Out-Null
+
+          Copy-Item build/Release/clarityxo-apo.dll $pkg
+          Copy-Item out/tray/clarityxo.exe $pkg
+          Copy-Item scripts/register_apo.ps1, scripts/unregister_apo.ps1 "$pkg/scripts"
+          Copy-Item RECOVERY.md, LICENSE, THIRD-PARTY-NOTICES.txt $pkg
+          (Get-Content packaging/README.txt -Raw).Replace('@VERSION@', $v) |
+            Set-Content "$pkg/README.txt" -Encoding utf8 -NoNewline
+
+          Compress-Archive -Path "$pkg/*" -DestinationPath "dist/$name.zip"
+          $hash = (Get-FileHash "dist/$name.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name.zip" | Set-Content "dist/$name.zip.sha256" -Encoding ascii
+
+          Get-ChildItem $pkg -Recurse -File |
+            Select-Object @{n='File'; e={$_.FullName.Substring((Resolve-Path $pkg).Path.Length + 1)}}, Length |
+            Format-Table -AutoSize
+          Get-Content "dist/$name.zip.sha256"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ClarityXO-${{ steps.version.outputs.version }}-win-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ClarityXO-${{ needs.build.outputs.version }}-win-x64
+          path: dist
+
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'EOF'
+          **Early preview test build.** ClarityXO loads a plugin into the Windows audio engine, and a problem there can silence your PC's sound until it's removed. Tested on Windows 11 24H2 (build 26100) only.
+
+          Download the zip below and follow `README.txt` inside it. Read [RECOVERY.md](https://github.com/matthewlock/ClarityXO/blob/main/RECOVERY.md) and create a System Restore point before installing.
+
+          ClarityXO is not a medical device and does not diagnose or treat hearing loss.
+          EOF
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "ClarityXO $GITHUB_REF_NAME (early preview)" \
+            --notes-file notes.md \
+            --prerelease

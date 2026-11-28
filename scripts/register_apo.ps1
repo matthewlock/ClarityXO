@@ -25,8 +25,8 @@
     of ~1-2 seconds is unavoidable during APO registration changes).
 
 .PARAMETER DllPath
-    Absolute path to clarityxo-apo.dll.
-    Defaults to build\src\apo\Release\clarityxo-apo.dll relative to this script.
+    Path to clarityxo-apo.dll. If omitted, uses build\Release\clarityxo-apo.dll
+    in a source checkout, or clarityxo-apo.dll in the root of a release zip.
 
 .PARAMETER DeviceId
     If specified, only register on the endpoint with this GUID (without braces).
@@ -159,11 +159,16 @@ if (-not $DllPath) {
     # Always prefer the build output — copy it to ProgramData so AudioDG
     # (LOCAL SERVICE) can read it. Using ProgramData as the source would
     # silently skip rebuilds.
-    $buildDll = Join-Path $RepoRoot 'build\Release\clarityxo-apo.dll'
-    if (-not (Test-Path $buildDll)) {
-        Write-Error "Build output not found at: $buildDll`nRun: cmake --build build --config Release"
+    $buildDll   = Join-Path $RepoRoot 'build\Release\clarityxo-apo.dll'
+    # Release zip layout: the DLL sits next to the scripts\ folder.
+    $packageDll = Join-Path $RepoRoot 'clarityxo-apo.dll'
+    if (Test-Path $buildDll) {
+        $DllPath = $buildDll
+    } elseif (Test-Path $packageDll) {
+        $DllPath = $packageDll
+    } else {
+        Write-Error "clarityxo-apo.dll not found at:`n  $buildDll`n  $packageDll`nBuild it first (cmake --build build --config Release) or pass -DllPath."
     }
-    $DllPath = $buildDll
 }
 
 # If the resolved path is inside the build output, copy to ProgramData first.

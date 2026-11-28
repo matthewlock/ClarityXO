@@ -12,10 +12,14 @@ Windows 10.
 |------|---------|
 | `clarityxo-apo.dll` | The audio processing plugin (loaded by Windows audio engine) |
 | `clarityxo.exe` | Tray app for adjusting settings (self-contained, no install needed) |
-| `clarityxo-repair.exe` | Diagnostic/repair utility |
 | `scripts\register_apo.ps1` | Installs the plugin into Windows audio |
 | `scripts\unregister_apo.ps1` | Removes the plugin cleanly |
 | `RECOVERY.md` | Emergency removal steps if something goes wrong |
+| `README.txt` | Short install and uninstall steps |
+| `LICENSE`, `THIRD-PARTY-NOTICES.txt` | Licenses |
+
+Download the package from the
+[Releases page](https://github.com/matthewlock/ClarityXO/releases).
 
 ---
 

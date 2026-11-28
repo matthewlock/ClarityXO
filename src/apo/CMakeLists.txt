@@ -38,10 +38,14 @@ add_library(clarityxo-apo SHARED
 set(WIN_SDK_VER "10.0.26100.0")
 set(WIN_SDK_INC "C:/Program Files (x86)/Windows Kits/10/Include/${WIN_SDK_VER}")
 
-target_include_directories(clarityxo-apo PRIVATE
-    "${WIN_SDK_INC}/um"
-    "${WIN_SDK_INC}/shared"
-)
+if(EXISTS "${WIN_SDK_INC}/um/audioenginebaseapo.h")
+    target_include_directories(clarityxo-apo PRIVATE
+        "${WIN_SDK_INC}/um"
+        "${WIN_SDK_INC}/shared"
+    )
+else()
+    message(STATUS "Windows SDK ${WIN_SDK_VER} not found; using the toolset's default SDK")
+endif()
 
 target_compile_definitions(clarityxo-apo PRIVATE
     UNICODE

@@ -67,15 +67,28 @@ Known issue: the Windows **Audio Enhancements** APO on the same endpoint can
 crash the chain alongside ClarityXO. Turn off enhancements for that device
 (Sound settings → device → *Audio enhancements: Off*).
 
+## Test builds
+
+Prebuilt test builds are attached to
+[GitHub Releases](https://github.com/matthewlock/ClarityXO/releases). Each zip
+holds the APO DLL, the tray app, the register and unregister scripts, and a
+`README.txt` with install steps. You don't need Visual Studio or the .NET SDK.
+They're the same early preview as a source build, so the warnings above still
+apply.
+
+To publish one, push a tag such as `v0.1.0`. The
+[release workflow](.github/workflows/release.yml) builds the zip and attaches it
+to a new prerelease.
+
 ## Building
 
 Requirements:
 
 - Windows 11 x64
 - Visual Studio 2022 or VS 2022 Build Tools, with the **Desktop development with C++** workload
-- Windows SDK **10.0.26100.0** (pinned in [`src/apo/CMakeLists.txt`](src/apo/CMakeLists.txt); change `WIN_SDK_VER` if you have another)
+- Windows SDK **10.0.26100.0**, preferred by [`src/apo/CMakeLists.txt`](src/apo/CMakeLists.txt). If it's missing, CMake falls back to the toolset's default SDK.
 - CMake 3.20+ (included with VS)
-- .NET 8 SDK
+- .NET SDK 10.x (pinned in [`global.json`](global.json); the app itself targets .NET 8)
 
 Build the APO DLL:
 
@@ -145,6 +158,8 @@ Run it as administrator. If audio is broken and the script doesn't help, follow
 | [xUnit.net](https://github.com/xunit/xunit) (tests only) | Apache-2.0 |
 
 The packages come from NuGet at build time and aren't vendored in this repo.
+Release builds bundle them, along with the .NET runtime, inside `clarityxo.exe`;
+their license texts are in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
 ## License
 
