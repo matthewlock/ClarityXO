@@ -51,9 +51,12 @@
             <span class="ear-left">left</span> and <span class="ear-right">right</span> ear.
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/matthewlock/ClarityXO">View on GitHub</a>
-            <a class="btn btn-secondary" href="#how-it-works">How it works</a>
+            <a class="btn btn-primary" href="https://github.com/matthewlock/ClarityXO/releases">
+              <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v8.2m0 0L4.8 6.5M8 9.7l3.2-3.2M2.5 11v2.5h11V11"/></svg>
+              Download test build</a>
+            <a class="btn btn-secondary" href="https://github.com/matthewlock/ClarityXO">View on GitHub</a>
           </div>
+          <p class="cta-note">Early preview for testers. Read the <a href="#status-title">warnings</a> before you install.</p>
           <ul class="hero-facts" aria-label="Key facts">
             <li>Windows 11</li>
             <li>MIT license</li>
@@ -222,14 +225,16 @@
         <div class="callout">
           <h2 id="status-title">ClarityXO is an early preview</h2>
           <p>
-            There's no installer yet. You build ClarityXO from source and register it with an
-            administrator script. It has been tested on Windows&nbsp;11 24H2. Windows&nbsp;10 and other
-            builds are untested, and a problem in the audio engine can silence your PC's sound
-            until ClarityXO is removed.
+            There's no one-click installer yet. The test build is a zip: you add ClarityXO to
+            Windows audio by running a script as administrator, and remove it the same way.
+            It has been tested on Windows&nbsp;11 24H2. Windows&nbsp;10 and other builds are untested,
+            and a problem in the audio engine can silence your PC's sound until ClarityXO is removed.
+            Create a System Restore point before you install.
           </p>
           <p class="callout-links">
-            <a href="https://github.com/matthewlock/ClarityXO#building">Build instructions</a>
+            <a href="https://github.com/matthewlock/ClarityXO/releases">Download test build</a>
             <a href="https://github.com/matthewlock/ClarityXO/blob/main/RECOVERY.md">Recovery guide</a>
+            <a href="https://github.com/matthewlock/ClarityXO#building">Build from source</a>
           </p>
         </div>
       </div>
@@ -243,6 +248,10 @@
           <details>
             <summary>Is ClarityXO free?</summary>
             <p>Yes. It's open source under the MIT license, so you can use it, change it and share it at no cost.</p>
+          </details>
+          <details>
+            <summary>How do I install it?</summary>
+            <p>Download the zip from the <a href="https://github.com/matthewlock/ClarityXO/releases">releases page</a> and follow <code>README.txt</code> inside it. You'll run one script as administrator to add ClarityXO to Windows audio, then start the ClarityXO app. There's no one-click installer yet.</p>
           </details>
           <details>
             <summary>Is it a hearing aid?</summary>

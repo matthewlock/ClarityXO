@@ -19,6 +19,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 84px; } /* keep anchor targets clear of the sticky header */
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -101,6 +102,7 @@ code {
 .btn-dark:hover { background: #000; }
 .btn-small { padding: .45rem .9rem; font-size: .95rem; }
 .gh-icon { width: 16px; height: 16px; fill: currentColor; }
+.btn-icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (prefers-reduced-motion: reduce) { .btn, .btn:hover { transition: none; transform: none; } }
 
 /* ---------- Hero ---------- */
@@ -120,6 +122,8 @@ code {
 .lede { font-size: 1.25rem; color: var(--text-2); max-width: 34ch; }
 .lede .ear-left, .lede .ear-right { font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; gap: .75rem; margin: 2rem 0 1.5rem; }
+.hero .cta-row { margin-bottom: .75rem; }
+.cta-note { font-size: .95rem; color: var(--text-2); margin: 0 0 1.5rem; }
 .cta-center { justify-content: center; }
 .hero-facts { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin: 0; font-size: .95rem; color: var(--text-2); }
 .hero-facts li { display: flex; align-items: center; gap: .45rem; }
